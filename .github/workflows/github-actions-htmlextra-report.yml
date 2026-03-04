@@ -1,0 +1,24 @@
+name: "Newman HTML Extra Report"
+on:
+  workflow_run:
+    workflows: ["Newman Tests"]
+    types:
+      - completed
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Download workflow run artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: newman-report
+
+      - name: Upload HTML Extra Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: newman-htmlextra-report
+          path: newman/newman-htmlextra-report.html

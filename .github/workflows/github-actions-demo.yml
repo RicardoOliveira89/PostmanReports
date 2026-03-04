@@ -18,3 +18,11 @@ jobs:
         with:
           collection: Restful Booker BVT.postman_collection.json
           environment: Production.postman_environment.json
+          reporters: "cli,htmlextra"
+          reporter-htmlextra-export: "newman/newman-htmlextra-report.html"
+
+      - name: Upload Newman HTML Extra Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: newman-report
+          path: newman/newman-htmlextra-report.html
