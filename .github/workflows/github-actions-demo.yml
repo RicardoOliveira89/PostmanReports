@@ -22,7 +22,7 @@ jobs:
           reporter-htmlextra-export: "newman/newman-htmlextra-report.html"
 
       - name: Upload Newman HTML Extra Report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: newman-report
           path: newman/newman-htmlextra-report.html
